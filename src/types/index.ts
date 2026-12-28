@@ -1,3 +1,4 @@
+export type { ExperienceRole } from "./experience";
 export type { Project, ProjectLink } from "./project";
 
 export interface Screenshot {
