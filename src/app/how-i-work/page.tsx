@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FeatureStorySection } from "@/components/how-i-work/feature-story-section";
 import { HowIWorkHeader } from "@/components/how-i-work/how-i-work-header";
 import { LessonSection } from "@/components/how-i-work/lesson-section";
+import { RulesSection } from "@/components/how-i-work/rules-section";
 import { SimulatorLanesSection } from "@/components/how-i-work/simulator-lanes-section";
 import { WorkStepsSection } from "@/components/how-i-work/work-steps-section";
 import { BackLink } from "@/components/ui/back-link";
@@ -32,6 +33,7 @@ export default function HowIWork() {
       <SimulatorLanesSection lanes={simulatorLanes} />
       <FeatureStorySection entries={featureTimeline} />
       <LessonSection />
+      <RulesSection />
     </PageLayout>
   );
 }

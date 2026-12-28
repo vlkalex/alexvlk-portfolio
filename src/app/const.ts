@@ -31,15 +31,4 @@ export const projects: Project[] = [
       "AI automation studio. Technical delivery partner for business process automation.",
     links: [{ label: "Visit", href: PIXELNODE_WEBSITE_URL }],
   },
-  {
-    title: "AI Agent Coding Standards",
-    description:
-      "Open source guidelines for AI-powered development across 5+ codebases.",
-    links: [
-      {
-        label: "GitHub",
-        href: "https://github.com/vlkalex/ai-agent-coding-standards",
-      },
-    ],
-  },
 ];
