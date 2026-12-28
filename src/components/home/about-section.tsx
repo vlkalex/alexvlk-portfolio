@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { SectionHeading } from "@/components/ui/section-heading";
 
 export function AboutSection() {
@@ -11,6 +13,12 @@ export function AboutSection() {
           built Sealed Market because every other portfolio tracker felt
           terrible to use.
         </p>
+        <Link
+          className="inline-block text-sm font-medium text-foreground underline-offset-4 hover:underline"
+          href="/how-i-work"
+        >
+          How I work with AI agents
+        </Link>
       </div>
     </section>
   );

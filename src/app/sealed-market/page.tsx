@@ -4,6 +4,7 @@ import { ProblemSection } from "@/components/sealed-market/problem-section";
 import { ProductSection } from "@/components/sealed-market/product-section";
 import { ResultSection } from "@/components/sealed-market/result-section";
 import { TryLinksSection } from "@/components/sealed-market/try-links-section";
+import { BackLink } from "@/components/ui/back-link";
 import { PageLayout } from "@/components/ui/page-layout";
 import Link from "next/link";
 
@@ -23,14 +24,7 @@ export default function SealedMarketCaseStudy() {
         </Link>
       }
     >
-      <nav className="pb-4 pt-8">
-        <Link
-          href="/"
-          className="text-sm font-medium text-muted underline-offset-4 hover:text-foreground hover:underline"
-        >
-          ← Back
-        </Link>
-      </nav>
+      <BackLink />
 
       <CaseStudyHeader />
       <TryLinksSection
