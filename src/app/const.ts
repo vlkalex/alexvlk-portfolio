@@ -6,13 +6,13 @@ export const SEALED_MARKET_PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.sealedlabs.sealedmarket";
 export const SEALED_MARKET_WEBSITE_URL = "https://sealedmarket.com";
 
-export const PIXELNODE_WEBSITE_URL = "https://pixelnode.digital";
+export const BEDNA_WEBSITE_URL = "https://bedna.app";
 
 export const projects: Project[] = [
   {
     title: "Sealed Market",
     description:
-      "Portfolio tracker for TCG collectors. 3,500+ users on iOS and Android.",
+      "Portfolio tracker for TCG collectors. 5,413 registered users on iOS and Android.",
     caseStudy: "/sealed-market",
     links: [
       {
@@ -26,10 +26,10 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "PixelNode",
+    title: "Bedna",
     description:
-      "AI automation studio. Technical delivery partner for business process automation.",
-    links: [{ label: "Visit", href: PIXELNODE_WEBSITE_URL }],
+      "iPhone app for record diggers. Scan a vinyl or CD to see if it fits your taste, and discover new ones. Coming soon.",
+    links: [{ label: "Website", href: BEDNA_WEBSITE_URL }],
   },
   {
     title: "AI Agent Coding Standards",
