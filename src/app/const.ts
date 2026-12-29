@@ -59,7 +59,7 @@ export const experience: ExperienceRole[] = [
     period: "Dec 2020 – 2026",
     location: "Part-time, remote",
     highlights: [
-      "Co-built a B2B project management platform for web and mobile. I led the Next.js frontend and product design, and added backend features in Node.js, including Stripe payments.",
+      "Co-built a B2B project management platform for web and mobile. I led the React frontend and product design, and added backend features in Node.js.",
     ],
   },
   {
