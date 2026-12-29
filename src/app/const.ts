@@ -12,7 +12,7 @@ export const projects: Project[] = [
   {
     title: "Sealed Market",
     description:
-      "Portfolio tracker for TCG collectors. 5,413 registered users on iOS and Android.",
+      "Portfolio tracker for TCG collectors. 5,000+ registered users on iOS and Android.",
     caseStudy: "/sealed-market",
     links: [
       {
