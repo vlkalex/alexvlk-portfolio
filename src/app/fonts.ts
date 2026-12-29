@@ -11,14 +11,15 @@ import {
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
 });
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false,
 });
 
-/** One lettering for each word in the header. */
+/** One lettering for each word in the header. Only the first one is needed right away. */
 const serifDisplay = Instrument_Serif({
   variable: "--font-serif-display",
   subsets: ["latin"],
@@ -29,16 +30,19 @@ const pixel = Silkscreen({
   variable: "--font-pixel",
   subsets: ["latin"],
   weight: "400",
+  preload: false,
 });
 const racing = Racing_Sans_One({
   variable: "--font-racing",
   subsets: ["latin"],
   weight: "400",
+  preload: false,
 });
 const bowlby = Bowlby_One({
   variable: "--font-bowlby",
   subsets: ["latin"],
   weight: "400",
+  preload: false,
 });
 
 /** The typefaces of Sealed Market and Bedna. */

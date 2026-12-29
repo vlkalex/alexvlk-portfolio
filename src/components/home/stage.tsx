@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 
+import { whenIdle } from "@/lib/idle";
 import type { Stage as StageController } from "@/lib/stage/create-stage";
 
 import styles from "./stage.module.css";
@@ -25,18 +26,21 @@ export function Stage({ background, focus, paused }: Readonly<StageProps>) {
 
   useEffect(() => {
     let mounted = true;
-    import("@/lib/stage/create-stage")
-      .then(({ createStage }) => {
-        if (!mounted || !canvas.current) return;
-        stage.current = createStage(canvas.current);
-        stage.current.focus(latest.current.focus);
-        stage.current.setRunning(!latest.current.paused);
-      })
-      .catch((error: unknown) => {
-        console.warn("The 3D objects can't be shown here.", error);
-      });
+    const cancel = whenIdle(() => {
+      import("@/lib/stage/create-stage")
+        .then(({ createStage }) => {
+          if (!mounted || !canvas.current) return;
+          stage.current = createStage(canvas.current);
+          stage.current.focus(latest.current.focus);
+          stage.current.setRunning(!latest.current.paused);
+        })
+        .catch((error: unknown) => {
+          console.warn("The 3D objects can't be shown here.", error);
+        });
+    });
     return () => {
       mounted = false;
+      cancel();
       stage.current?.destroy();
       stage.current = null;
     };

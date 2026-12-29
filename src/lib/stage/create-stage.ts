@@ -57,15 +57,11 @@ export function createStage(canvas: HTMLCanvasElement): Stage {
   const listeners = new AbortController();
   const { signal } = listeners;
   const heroes = new Map<FloatingObject, HeroPlacement>();
-  const objects = [...heroPlacements, ...placements].map((placement, index) => {
-    const item = new FloatingObject(placement, placement.create(), index * 1.7);
-    scene.add(item.object);
-    return item;
-  });
-  heroPlacements.forEach((placement, i) => heroes.set(objects[i], placement));
-  const owners = new Map(
-    objects.map((item) => [item.object as THREE.Object3D, item]),
+  const objects = [...heroPlacements, ...placements].map(
+    (placement, index) => new FloatingObject(placement, index * 1.7),
   );
+  heroPlacements.forEach((placement, i) => heroes.set(objects[i], placement));
+  const owners = new Map<THREE.Object3D, FloatingObject>();
 
   const { most, least } = sharpness();
   let ratio = most;
@@ -186,9 +182,9 @@ export function createStage(canvas: HTMLCanvasElement): Stage {
       new THREE.Vector2((clientX / width) * 2 - 1, 1 - (y / height) * 2),
       camera,
     );
-    const visible = objects
-      .map(({ object }) => object)
-      .filter((o) => o.visible);
+    const visible = objects.flatMap(({ object }) =>
+      object?.visible ? [object] : [],
+    );
     let node: THREE.Object3D | null =
       raycaster.intersectObjects(visible, true)[0]?.object ?? null;
     while (node && !owners.has(node)) node = node.parent;
@@ -265,6 +261,39 @@ export function createStage(canvas: HTMLCanvasElement): Stage {
     layout();
   }
 
+  const failed = new Set<FloatingObject>();
+  let building = false;
+
+  /** Builds one object at a time, close to when it is needed, so that no frame has to wait for it. */
+  async function build(item: FloatingObject) {
+    building = true;
+    try {
+      const prop = await item.placement.create();
+      await renderer.compileAsync(prop.object, camera, scene);
+      if (signal.aborted) return;
+      item.attach(prop);
+      owners.set(prop.object, item);
+      scene.add(prop.object);
+    } catch (error) {
+      failed.add(item);
+      console.warn(`The ${item.placement.kind} can't be shown.`, error);
+    } finally {
+      building = false;
+    }
+  }
+
+  function buildNext(view: View) {
+    if (building) return;
+    const isWaiting = (item: FloatingObject) =>
+      !item.object && !failed.has(item) && item.isNear(view);
+    const lead = objects[focused];
+    const next = isWaiting(lead)
+      ? lead
+      : (objects.find((item) => item.inView && isWaiting(item)) ??
+        objects.find(isWaiting));
+    if (next) void build(next);
+  }
+
   function frame(now: number) {
     const elapsed = now - last;
     last = now;
@@ -283,7 +312,8 @@ export function createStage(canvas: HTMLCanvasElement): Stage {
         item.update(now, Math.min(0.05, elapsed / 1000), target, view);
       else item.hide();
     }
-    const hasVisible = objects.some(({ object }) => object.visible);
+    buildNext(view);
+    const hasVisible = objects.some(({ object }) => object?.visible);
     if (hasVisible || hadVisible) renderer.render(scene, camera);
     if (hasVisible) easeOff(elapsed);
     hadVisible = hasVisible;

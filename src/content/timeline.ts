@@ -49,7 +49,7 @@ export const timeline: TimelineStop[] = [
     time: "April 2022 to August 2024",
     title: "Bankovní identita",
     description:
-      "On day one I made a loading animation, and people still see it when they log in. Later I was the only designer and frontend developer on a React Native app.",
+      "On day one I made a loading animation, and people still see it when they log in. I was the company’s only designer and frontend developer, on a React Native app and several React apps.",
     vignette: "loader",
   },
   {

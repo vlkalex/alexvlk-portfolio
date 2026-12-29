@@ -56,6 +56,8 @@ export function createStudio(canvas: HTMLCanvasElement) {
     antialias: true,
     alpha: true,
   });
+  // Asking for shader errors makes the page wait for the graphics card.
+  renderer.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
   const scene = new THREE.Scene();
   const reflections = createReflections(renderer);
   scene.environment = reflections;

@@ -12,18 +12,20 @@ import type { Prop } from "../primitives";
 
 const WIDTH = 1.56;
 const HEIGHT = 3.3;
+const SCREENS = ["all", "item", "insights"];
 
-function screenshot(name: string) {
-  const texture = new THREE.TextureLoader().load(
-    `/projects/sealed-market/${name}.jpg`,
+/** Small copies, because the phone is never drawn larger than about 300 pixels. */
+async function loadScreen(name: string) {
+  const texture = await new THREE.TextureLoader().loadAsync(
+    `/projects/sealed-market/model/${name}.webp`,
   );
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 8;
   return texture;
 }
 
-export function createPhone(): Prop {
-  const screens = ["all", "item", "insights"].map(screenshot);
+export async function createPhone(): Promise<Prop> {
+  const screens = [await loadScreen(SCREENS[0])];
   const body = new THREE.ExtrudeGeometry(
     roundedShape(WIDTH - 0.06, HEIGHT - 0.06, 0.21),
     {
@@ -51,9 +53,11 @@ export function createPhone(): Prop {
 
   return {
     object: group(phone),
-    poke() {
-      shown = (shown + 1) % screens.length;
-      screen.material.map = screens[shown];
+    async poke() {
+      shown = (shown + 1) % SCREENS.length;
+      const wanted = shown;
+      screens[wanted] ??= await loadScreen(SCREENS[wanted]);
+      if (wanted === shown) screen.material.map = screens[wanted];
     },
   };
 }

@@ -30,7 +30,7 @@ export interface Spot {
 
 export interface Placement {
   kind: PropKind;
-  create: () => Prop;
+  create: () => Prop | Promise<Prop>;
   /** The element that the object scrolls with. */
   anchor: string;
   wide?: Spot;

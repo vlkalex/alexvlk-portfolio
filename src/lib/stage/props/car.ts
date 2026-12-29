@@ -102,7 +102,7 @@ export function createCar(): Prop {
   return {
     object: group(car),
     drives: true,
-    tick(_now, delta, speed) {
+    tick({ delta, speed }) {
       for (const wheel of wheels) wheel.rotation.x += delta * (3 + speed * 30);
     },
     poke() {

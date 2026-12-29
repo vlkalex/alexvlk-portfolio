@@ -67,7 +67,7 @@ export function createGamepad(): Prop {
 
   return {
     object: group(pad),
-    tick(now) {
+    tick({ now }) {
       sticks.forEach((stick, i) => {
         stick.rotation.x = Math.sin(now / 420 + i * 2) * 0.3;
         stick.rotation.y = Math.cos(now / 510 + i) * 0.3;

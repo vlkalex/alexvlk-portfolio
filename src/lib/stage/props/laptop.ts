@@ -5,7 +5,7 @@ import {
   canvasTexture,
   fontFamily,
   group,
-  isTouch,
+  screenFrameTime,
   matte,
   mesh,
   shiny,
@@ -52,6 +52,7 @@ const LEFT = 44;
 const TOP = 62;
 const LINE_HEIGHT = 52;
 const LETTERS_PER_LOOP = 170;
+const LETTER_TIME = 55;
 
 function drawCode(context: CanvasRenderingContext2D, letters: number) {
   let left = letters;
@@ -80,8 +81,7 @@ function drawCode(context: CanvasRenderingContext2D, letters: number) {
 
 export function createLaptop(): Prop {
   const { context, texture } = canvasTexture(768, 480);
-  const step = isTouch() ? 2 : 1;
-  let typed = -1;
+  let drawnFrame = -1;
   let start = 0;
 
   const shell = shiny({ color: "#d9dce6", metalness: 0.5, roughness: 0.32 });
@@ -126,12 +126,12 @@ export function createLaptop(): Prop {
 
   return {
     object: group(laptop),
-    tick(now) {
-      const letters =
-        (Math.floor((now - start) / 55 / step) * step) % LETTERS_PER_LOOP;
-      if (letters === typed) return;
-      typed = letters;
-      drawCode(context, letters);
+    tick({ now, size }) {
+      const frame = Math.floor(now / screenFrameTime(size, LETTER_TIME));
+      if (frame === drawnFrame) return;
+      drawnFrame = frame;
+      const letters = Math.floor((now - start) / LETTER_TIME);
+      drawCode(context, letters % LETTERS_PER_LOOP);
       texture.needsUpdate = true;
     },
     poke(now) {

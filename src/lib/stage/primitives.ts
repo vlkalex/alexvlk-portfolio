@@ -1,11 +1,21 @@
 import * as THREE from "three";
 
+/** What an object's own animation can depend on. */
+export interface Motion {
+  now: number;
+  delta: number;
+  /** From 0 at rest to 1 while it spins or drives. */
+  speed: number;
+  /** Its height on the page in pixels. */
+  size: number;
+}
+
 /** One floating object. `poke` runs when a visitor clicks or taps it. */
 export interface Prop {
   object: THREE.Group;
   drives?: boolean;
-  tick?: (now: number, delta: number, speed: number) => void;
-  poke?: (now: number) => void;
+  tick?: (motion: Motion) => void;
+  poke?: (now: number) => void | Promise<void>;
 }
 
 type Paint = THREE.ColorRepresentation | THREE.Material | THREE.Material[];
@@ -151,17 +161,26 @@ export function profile(
   return mesh(geometry, paint);
 }
 
+/** Draw in `width` by `height` units. Phones get a canvas with half as many pixels each way. */
 export function canvasTexture(width: number, height: number) {
+  const scale = isTouch() ? 0.5 : 1;
   const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
+  canvas.width = width * scale;
+  canvas.height = height * scale;
   const context = canvas.getContext("2d");
   if (!context) throw new Error("This browser can't draw 2D canvases.");
+  context.scale(scale, scale);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 8;
   return { context, texture };
 }
+
+/** Redrawing a screen and sending it to the graphics card is slow, so small screens do it rarely. */
+export const screenFrameTime = (size: number, frameTime: number) => {
+  if (size < 130) return 1000;
+  return isTouch() ? frameTime * 2 : frameTime;
+};
 
 export const fontFamily = (variable: string) =>
   getComputedStyle(document.documentElement).getPropertyValue(variable) ||

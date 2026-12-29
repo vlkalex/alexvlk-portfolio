@@ -93,7 +93,7 @@ export function createPopcorn(): Prop {
         corn,
       ),
     ),
-    tick(_now, delta) {
+    tick({ delta }) {
       if (!popping) return;
       popping = false;
       for (const kernel of kernels) {

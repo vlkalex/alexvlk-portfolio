@@ -77,7 +77,7 @@ export function createVinyl(record: RecordArt = records[0]): Prop {
 
   return {
     object: group(disc, sleeve),
-    tick(_now, delta, speed) {
+    tick({ delta, speed }) {
       disc.rotation.z -= delta * (1.2 + speed * 14);
     },
   };

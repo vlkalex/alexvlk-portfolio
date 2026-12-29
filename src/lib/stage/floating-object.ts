@@ -33,9 +33,13 @@ export interface View {
 
 /** An object's place on the page and everything that pushes it around. Units are pixels and seconds. */
 export class FloatingObject {
-  readonly object: THREE.Group;
   held = false;
+  /** Inside the canvas, whether or not the object is built yet. */
+  inView = false;
 
+  private prop: Prop | null = null;
+  /** Grows from 0 to 1 once the object is built. */
+  private presence = 0;
   private settled = false;
   private seenTop = 0;
   private x = 0;
@@ -51,18 +55,30 @@ export class FloatingObject {
 
   constructor(
     readonly placement: Placement | HeroPlacement,
-    private readonly prop: Prop,
     private readonly seed: number,
-  ) {
-    this.object = prop.object;
-    this.object.rotation.order = "YXZ";
+  ) {}
+
+  get object() {
+    return this.prop?.object;
+  }
+
+  attach(prop: Prop) {
+    this.prop = prop;
+    prop.object.rotation.order = "YXZ";
+    prop.object.visible = false;
+  }
+
+  /** Close enough to the canvas to be worth building. */
+  isNear(view: View) {
+    const reach = view.height * 0.5;
+    return this.settled && this.y > -reach && this.y < view.height + reach;
   }
 
   poke(now: number, calm: boolean) {
     this.spinSpeed += 9;
     this.velocity.y -= 260;
-    this.prop.poke?.(now);
-    if (this.prop.drives && !calm && !this.drive) this.drive = 0.001;
+    void this.prop?.poke?.(now);
+    if (this.prop?.drives && !calm && !this.drive) this.drive = 0.001;
   }
 
   drag(x: number, y: number) {
@@ -72,26 +88,36 @@ export class FloatingObject {
   }
 
   hide() {
-    this.object.visible = false;
+    if (this.object) this.object.visible = false;
+    this.inView = false;
     this.settled = false;
   }
 
   update(now: number, delta: number, target: Target, view: View) {
     this.follow(target, view, delta);
     const reach = this.size * 1.4;
-    this.object.visible = this.y > -reach && this.y < view.height + reach;
-    if (!this.object.visible) return;
+    this.inView = this.y > -reach && this.y < view.height + reach;
+    const { prop } = this;
+    if (!prop) return;
+    prop.object.visible = this.inView;
+    if (!this.inView) return;
+    this.presence = view.calm ? 1 : damp(this.presence, 1, 7, delta);
 
     if (!this.held) this.float(delta, target, view);
     this.settleSpin(delta);
     const driven = this.driveBy(delta, view.width);
-    this.pose(now, driven, target.leads, view);
+    this.pose(prop, now, driven, target.leads, view);
 
     const speed = Math.min(
       1,
       Math.abs(this.spinSpeed) / 9 + (this.drive ? 1 : 0),
     );
-    this.prop.tick?.(view.calm ? 9000 : now, view.calm ? 0 : delta, speed);
+    prop.tick?.({
+      now: view.calm ? 9000 : now,
+      delta: view.calm ? 0 : delta,
+      speed,
+      size: this.size,
+    });
   }
 
   private follow(
@@ -154,7 +180,13 @@ export class FloatingObject {
       : -far * (2 - this.drive * 2) ** 3;
   }
 
-  private pose(now: number, driven: number, leads: boolean, view: View) {
+  private pose(
+    prop: Prop,
+    now: number,
+    driven: number,
+    leads: boolean,
+    view: View,
+  ) {
     const { width, height, mouse } = view;
     const clock = view.calm ? 0 : now;
     const { kind } = this.placement;
@@ -167,15 +199,15 @@ export class FloatingObject {
 
     let heading = kind === "car" ? -this.turn * 1.5 : this.turn;
     if (this.drive) heading = direction * (Math.PI / 2);
-    if (!this.prop.drives) heading += this.spin;
+    if (!prop.drives) heading += this.spin;
 
-    this.object.position.set(
+    prop.object.position.set(
       (x - width / 2) / 100,
       (height / 2 - y) / 100,
       leads ? 1 : 0,
     );
-    this.object.scale.setScalar(this.size / 260);
-    this.object.rotation.set(
+    prop.object.scale.setScalar((this.size / 260) * this.presence);
+    prop.object.rotation.set(
       (fromAbove ? 0.3 : 0.08) +
         lookY * 0.5 +
         Math.sin(clock / 1700 + this.seed) * 0.06,

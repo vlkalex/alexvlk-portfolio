@@ -8,6 +8,7 @@ import actionStyles from "@/components/ui/action-links.module.css";
 import { ExternalLink } from "@/components/ui/external-link";
 import { GITHUB_URL, LINKEDIN_URL } from "@/content/links";
 import { roles } from "@/content/roles";
+import { whenIdle } from "@/lib/idle";
 import { prefersReducedMotion } from "@/lib/motion";
 
 import styles from "./hero.module.css";
@@ -31,6 +32,20 @@ export function Hero() {
     }, ROLE_TIME);
     return () => clearInterval(timer);
   }, [automatic, projectIsOpen]);
+
+  // The other letterings load quietly, before their words turn up.
+  useEffect(
+    () =>
+      whenIdle(() => {
+        const page = getComputedStyle(document.documentElement);
+        for (const { word, font } of roles) {
+          // The variable also lists a fallback, which not every device has.
+          const [family] = page.getPropertyValue(font).split(",");
+          document.fonts.load(`20px ${family}`, word).catch(() => {});
+        }
+      }),
+    [],
+  );
 
   function show(index: number) {
     setAutomatic(false);

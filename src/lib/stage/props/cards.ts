@@ -51,7 +51,7 @@ export function createCards(): Prop {
 
   return {
     object: group(...cards.map(({ card }) => card)),
-    tick(_now, delta) {
+    tick({ delta }) {
       fan += (target - fan) * Math.min(1, delta * 6);
       for (const { card, angle } of cards) card.rotation.z = angle * fan;
     },

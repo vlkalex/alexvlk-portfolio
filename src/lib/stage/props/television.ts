@@ -6,7 +6,7 @@ import {
   cylinder,
   fontFamily,
   group,
-  isTouch,
+  screenFrameTime,
   matte,
   mesh,
   roundedScreen,
@@ -19,6 +19,7 @@ type Channel = (context: CanvasRenderingContext2D, now: number) => void;
 
 const WIDTH = 512;
 const HEIGHT = 384;
+const FRAME_TIME = 90;
 
 const nextEpisode: Channel = (context, now) => {
   const font = fontFamily("--font-bowlby");
@@ -83,7 +84,6 @@ function createAntenna(side: number) {
 export function createTelevision(): Prop {
   const { context, texture } = canvasTexture(WIDTH, HEIGHT);
   context.textAlign = "center";
-  const frameLength = isTouch() ? 160 : 90;
   let channel = 0;
   let drawnFrame = -1;
 
@@ -119,8 +119,8 @@ export function createTelevision(): Prop {
 
   return {
     object: group(television),
-    tick(now) {
-      const frame = Math.floor(now / frameLength);
+    tick({ now, size }) {
+      const frame = Math.floor(now / screenFrameTime(size, FRAME_TIME));
       if (frame === drawnFrame) return;
       drawnFrame = frame;
       channels[channel](context, now);
