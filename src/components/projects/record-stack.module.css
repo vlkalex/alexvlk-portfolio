@@ -1,0 +1,65 @@
+.stack {
+  position: absolute;
+  inset: auto 0 0;
+  height: 300px;
+  display: block;
+}
+.stack .sleeve {
+  position: absolute;
+  width: min(52%, 230px);
+  left: 50%;
+  bottom: -40px;
+  transition: transform 0.8s var(--out);
+  box-shadow: 0 10px 26px #17141f40;
+}
+.stack svg {
+  display: block;
+  position: relative;
+  width: 100%;
+}
+.disc {
+  position: absolute;
+  inset: 3%;
+}
+.disc svg {
+  width: 100%;
+}
+.stack .sleeve0 {
+  transform: translate(-108%, 40px) rotate(-16deg);
+}
+.stack .sleeve1 {
+  transform: translate(8%, 40px) rotate(16deg);
+}
+.stack .sleeve2 {
+  transform: translate(-88%, 10px) rotate(-8deg);
+}
+.stack .sleeve3 {
+  transform: translate(-14%, 10px) rotate(8deg);
+}
+.stack .sleeve4 {
+  transform: translate(-52%, -10px) rotate(-2deg);
+}
+.stack .disc {
+  transition: transform 0.8s var(--out);
+}
+
+.stack.large .sleeve {
+  width: min(62%, 290px);
+}
+[data-fan]:is(:hover, [data-in="true"]) .sleeve0 {
+  transform: translate(-124%, 14px) rotate(-22deg);
+}
+[data-fan]:is(:hover, [data-in="true"]) .sleeve1 {
+  transform: translate(24%, 14px) rotate(22deg);
+}
+[data-fan]:is(:hover, [data-in="true"]) .sleeve4 {
+  transform: translate(-52%, -34px) rotate(2deg);
+}
+[data-fan]:is(:hover, [data-in="true"]) .disc {
+  transform: translateY(-34%) rotate(140deg);
+}
+
+.stack.small .sleeve {
+  width: 120px;
+  bottom: 20px;
+}

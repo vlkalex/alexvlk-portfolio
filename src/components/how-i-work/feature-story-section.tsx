@@ -6,12 +6,14 @@ interface FeatureStorySectionProps {
   entries: TimelineEntry[];
 }
 
-export function FeatureStorySection({ entries }: Readonly<FeatureStorySectionProps>) {
+export function FeatureStorySection({
+  entries,
+}: Readonly<FeatureStorySectionProps>) {
   return (
-    <section className="pb-16">
-      <div className="space-y-5">
+    <section className="pb-24">
+      <div className="space-y-6">
         <SectionHeading>One feature, one day</SectionHeading>
-        <p className="text-lg leading-8 text-foreground">
+        <p className="max-w-3xl text-xl leading-relaxed">
           Some collectors want to see more at once, so I asked for a compact
           view and a choice of grid or list. This is 3 December 2026, from the
           signed-off spec to the last test.

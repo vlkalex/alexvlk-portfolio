@@ -1,0 +1,259 @@
+.hero {
+  height: 100svh;
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: clamp(84px, 14vh, 140px);
+  padding-bottom: clamp(20px, 4vh, 44px);
+}
+.hero h1 {
+  font-size: inherit;
+  font-weight: 400;
+  text-wrap: initial;
+}
+.greeting {
+  display: block;
+  font-size: clamp(28px, 4.2vw, 60px);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+.role {
+  display: block;
+  line-height: 1;
+  white-space: nowrap;
+  height: 1.15em;
+  font-size: min(15.5vw, 27svh);
+}
+.word {
+  display: inline-block;
+  position: relative;
+}
+.word > span {
+  display: inline-block;
+}
+.designer {
+  font-family: var(--font-serif-display);
+  font-style: italic;
+  letter-spacing: -0.03em;
+}
+.developer {
+  font-family: var(--font-geist-mono);
+  font-weight: 600;
+  letter-spacing: -0.07em;
+}
+.gamer {
+  font-family: var(--font-pixel);
+  letter-spacing: -0.08em;
+}
+.carLover {
+  font-family: var(--font-racing);
+  letter-spacing: -0.01em;
+}
+.bingeWatcher {
+  font-family: var(--font-bowlby);
+  letter-spacing: -0.03em;
+}
+.designer .word > span {
+  animation: rise 0.8s var(--out) backwards;
+  animation-delay: calc(var(--k) * 45ms);
+}
+.developer .word > span {
+  animation: type 0.01s linear backwards;
+  animation-delay: calc(var(--k) * 75ms);
+}
+.gamer .word > span {
+  animation: drop 0.5s steps(6) backwards;
+  animation-delay: calc(var(--k) * 70ms);
+}
+.carLover .word {
+  animation: zoom 0.75s cubic-bezier(0.1, 0.9, 0.2, 1) backwards;
+}
+.bingeWatcher .word > span {
+  animation: flip 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+  animation-delay: calc(var(--k) * 35ms);
+}
+.selection {
+  position: absolute;
+  inset: 0.06em -0.08em -0.02em;
+  border: 2px solid var(--ink);
+  animation: type 0.01s 0.7s backwards;
+}
+.selection b {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background: #fff;
+  border: 2px solid var(--ink);
+}
+.selection b:nth-child(1) {
+  left: -7px;
+  top: -7px;
+}
+.selection b:nth-child(2) {
+  right: -7px;
+  top: -7px;
+}
+.selection b:nth-child(3) {
+  left: -7px;
+  bottom: -7px;
+}
+.selection b:nth-child(4) {
+  right: -7px;
+  bottom: -7px;
+}
+.cursor {
+  letter-spacing: 0;
+  font-style: normal;
+  position: absolute;
+  width: 90px;
+  left: calc(100% - 8px);
+  top: calc(100% - 6px);
+  animation: cur 1s var(--out) backwards;
+}
+.caret {
+  display: inline-block;
+  width: 0.09em;
+  height: 0.8em;
+  background: var(--ink);
+  margin-left: 0.08em;
+  vertical-align: -0.06em;
+  animation: blink 1s steps(2, jump-none) infinite;
+}
+.score {
+  position: absolute;
+  right: 0;
+  top: -0.5em;
+  font: 400 0.22em var(--font-pixel);
+  letter-spacing: 0;
+  animation: xp 1.6s 0.8s var(--out) both;
+}
+.speed {
+  position: absolute;
+  right: 102%;
+  top: 26%;
+  width: 60vw;
+  height: 0.5em;
+  background: repeating-linear-gradient(
+    var(--ink) 0 0.05em,
+    transparent 0.05em 0.18em
+  );
+  transform-origin: right;
+  animation: sp 0.9s var(--out) both;
+}
+.intro {
+  max-width: 460px;
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+.intro p:first-child {
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.4;
+  font-weight: 500;
+}
+.free {
+  font-size: 16px;
+}
+.dots {
+  display: flex;
+  margin-left: -14px;
+}
+.dots button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.dots button::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 9px;
+  border: 2px solid var(--ink);
+  transition:
+    width 0.4s var(--out),
+    background 0.3s;
+}
+.dots [aria-current]::after {
+  width: 30px;
+  background: var(--ink);
+}
+@keyframes rise {
+  from {
+    transform: translateY(0.7em) rotate(14deg);
+    opacity: 0;
+  }
+}
+@keyframes type {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes drop {
+  from {
+    transform: translateY(-1.4em);
+    opacity: 0;
+  }
+}
+@keyframes zoom {
+  from {
+    transform: translateX(-110vw) skewX(-32deg);
+  }
+}
+@keyframes flip {
+  from {
+    transform: scaleY(0) translateY(0.3em);
+    opacity: 0;
+  }
+}
+@keyframes cur {
+  from {
+    transform: translate(-3em, 2em);
+    opacity: 0;
+  }
+}
+@keyframes blink {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes xp {
+  from {
+    transform: translateY(1.6em);
+    opacity: 0;
+  }
+}
+@keyframes sp {
+  to {
+    transform: scaleX(0);
+  }
+}
+@media (max-width: 820px) {
+  .role {
+    font-size: min(24vw, 17svh);
+  }
+  .hero {
+    min-height: 540px;
+    padding-top: 76px;
+    touch-action: pan-y;
+  }
+  .cursor {
+    left: calc(100% - 72px);
+    top: calc(100% + 2px);
+  }
+  .intro {
+    gap: 8px;
+  }
+}
+@media (max-width: 820px) and (max-height: 700px) {
+  .free {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .speed {
+    display: none;
+  }
+}

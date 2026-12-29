@@ -1,45 +1,22 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { ThemeProvider } from "@/components/theme-provider";
+import type { ReactNode } from "react";
+
+import { fontVariables } from "./fonts";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
+  metadataBase: new URL("https://alexvlk.com"),
   title: "Alex Vlk",
   description:
-    "Developer in Prague building production-ready React, React Native, and TypeScript products with AI agents.",
+    "Alex Vlk, a software developer and designer in Prague, building production-ready apps with the help of AI agents.",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: ReactNode }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full bg-background font-sans text-foreground">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          disableTransitionOnChange
-          enableSystem={false}
-        >
-          {children}
-        </ThemeProvider>
-      </body>
+    <html lang="en" className={fontVariables} data-scroll-behavior="smooth">
+      <body>{children}</body>
     </html>
   );
 }

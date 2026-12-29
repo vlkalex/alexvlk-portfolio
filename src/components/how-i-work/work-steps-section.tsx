@@ -7,20 +7,18 @@ interface WorkStepsSectionProps {
 
 export function WorkStepsSection({ steps }: Readonly<WorkStepsSectionProps>) {
   return (
-    <section className="pb-16">
-      <div className="space-y-5">
+    <section className="pb-24">
+      <div className="space-y-6">
         <SectionHeading>Who does what</SectionHeading>
-        <ol className="space-y-5">
+        <ol className="space-y-6">
           {steps.map((step, index) => (
             <li className="flex gap-4" key={step.title}>
-              <span className="w-5 shrink-0 font-mono text-base leading-7 text-muted">
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink font-semibold text-white">
                 {index + 1}
               </span>
               <div className="space-y-1">
-                <h3 className="text-base font-semibold leading-7 text-foreground">
-                  {step.title}
-                </h3>
-                <p className="text-base leading-7 text-muted">
+                <h3 className="text-2xl">{step.title}</h3>
+                <p className="text-lg leading-relaxed text-muted">
                   {step.description}
                 </p>
               </div>
