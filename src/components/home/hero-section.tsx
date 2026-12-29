@@ -14,6 +14,9 @@ export function HeroSection() {
           <p className="text-lg leading-8 text-muted">
             React · React Native · TypeScript · Prague
           </p>
+          <p className="text-base leading-7 text-muted">
+            Available for contract work (B2B), in Prague or remote.
+          </p>
         </div>
         <div className="flex flex-wrap gap-4">
           <TextLink href="https://github.com/vlkalex">GitHub</TextLink>

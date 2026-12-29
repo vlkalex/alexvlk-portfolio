@@ -42,8 +42,8 @@ export const approachItems: ApproachItemContent[] = [
       "Full P&L tracking, portfolio value charts over time, price history with volatility metrics, and set completion analytics. Your collection is an asset. The app treats it like one.",
   },
   {
-    title: "Maintained by one person with AI agents",
+    title: "One mobile developer with AI agents",
     description:
-      "AI agents autonomously fix production bugs, create pull requests, and ship features with human review at every step. This lets a solo developer maintain a product this complex.",
+      "AI agents autonomously fix production bugs, create pull requests, and ship features with human review at every step. That's how I design and build the whole mobile app myself.",
   },
 ];
