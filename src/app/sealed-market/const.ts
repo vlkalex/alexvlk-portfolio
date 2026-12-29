@@ -20,7 +20,7 @@ export const screenshots: Screenshot[] = [
 ];
 
 export const stats: Stat[] = [
-  { value: "5,413", label: "Registered Users" },
+  { value: "5,000+", label: "Registered Users" },
   { value: "70,000+", label: "Tracked Products" },
   { value: "60,000+", label: "Items In Portfolios" },
 ];
