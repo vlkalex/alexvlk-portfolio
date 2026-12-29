@@ -1,24 +1,23 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { ThemeToggle } from "@/components/theme-toggle";
-import { Logo } from "./logo";
+import { SiteNav } from "./site-nav";
 
 interface PageLayoutProps {
   children: ReactNode;
-  footer: ReactNode;
 }
 
-export function PageLayout({ children, footer }: Readonly<PageLayoutProps>) {
+/** For pages that are mostly text. */
+export function PageLayout({ children }: Readonly<PageLayoutProps>) {
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-170 flex-col px-6 sm:px-8">
-      <header className="flex flex-row flex-1 items-center justify-between py-10">
-        <Logo />
-        <ThemeToggle />
-      </header>
-
-      {children}
-
-      <footer className="py-10 text-center text-sm text-muted">{footer}</footer>
-    </main>
+    <>
+      <SiteNav />
+      <main className="mx-auto w-full max-w-4xl pt-32 sm:pt-40">
+        {children}
+      </main>
+      <footer className="px-(--pad) py-16 text-center text-base text-muted">
+        <Link href="/">Alex Vlk · 2026</Link>
+      </footer>
+    </>
   );
 }

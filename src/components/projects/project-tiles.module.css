@@ -1,0 +1,119 @@
+.work {
+  padding-block: clamp(80px, 12vw, 160px);
+}
+.work h2 {
+  margin-bottom: clamp(28px, 4vw, 56px);
+}
+.tiles {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 24px;
+}
+.tile {
+  position: relative;
+  height: clamp(500px, 50vw, 620px);
+  border-radius: 32px;
+  overflow: hidden;
+  text-decoration: none;
+  display: block;
+  transition: transform 0.6s var(--out);
+}
+.tile:hover {
+  transform: scale(0.985);
+}
+.copy {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: 8px;
+  padding: 32px;
+  max-width: 400px;
+  justify-items: start;
+}
+.copy strong {
+  font-size: clamp(32px, 3.6vw, 50px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.copy b {
+  margin-top: 8px;
+  border-radius: 99px;
+  padding: 10px 20px;
+  font-size: 16px;
+}
+.sealedMarket {
+  font-family: var(--font-inter);
+  color: #f5f5f7;
+  background:
+    #0b0b0e radial-gradient(70% 70% at 10% 0, #1c5f8f, transparent),
+    #0b0b0e;
+}
+.sealedMarket {
+  background:
+    radial-gradient(80% 80% at 8% 0, #175f86, transparent),
+    radial-gradient(70% 80% at 100% 20%, #7b2a63, transparent), #0b0b0e;
+}
+.sealedMarket .copy b {
+  background: #f5f5f7;
+  color: #0b0b0e;
+}
+.sealedMarket .copy img {
+  border-radius: 14px;
+}
+.fan img {
+  position: absolute;
+  width: min(38%, 215px);
+  border-radius: 26px;
+  border: 5px solid #26262e;
+  transition: transform 0.8s var(--out);
+  bottom: -90px;
+  left: 50%;
+  box-shadow: 0 20px 40px #0008;
+}
+.fan img:nth-child(1) {
+  transform: translate(-128%, 50px) rotate(-10deg);
+}
+.fan img:nth-child(2) {
+  transform: translate(22%, 30px) rotate(9deg);
+}
+.fan img:nth-child(3) {
+  transform: translate(-52%, 0);
+}
+.tile:is(:hover, [data-in="true"]) .fan img:nth-child(1) {
+  transform: translate(-142%, 10px) rotate(-14deg);
+}
+.tile:is(:hover, [data-in="true"]) .fan img:nth-child(2) {
+  transform: translate(38%, -10px) rotate(13deg);
+}
+.tile:is(:hover, [data-in="true"]) .fan img:nth-child(3) {
+  transform: translate(-52%, -30px);
+}
+.bedna {
+  background: #ffc61a;
+  color: #17141f;
+  font-family: var(--font-figtree);
+}
+.bedna .copy strong {
+  font-weight: 900;
+  font-size: clamp(44px, 5.5vw, 76px);
+}
+.bedna .copy b {
+  background: #17141f;
+  color: #fff;
+}
+@media (max-width: 820px) {
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+  .tile {
+    height: 530px;
+    border-radius: 28px;
+  }
+  .copy {
+    padding: 26px;
+  }
+  .fan img {
+    width: 180px;
+    bottom: -130px;
+  }
+}

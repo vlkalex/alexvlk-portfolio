@@ -5,9 +5,5 @@ interface SectionHeadingProps {
 }
 
 export function SectionHeading({ children }: Readonly<SectionHeadingProps>) {
-  return (
-    <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-muted">
-      {children}
-    </h2>
-  );
+  return <h2 className="text-4xl sm:text-5xl">{children}</h2>;
 }

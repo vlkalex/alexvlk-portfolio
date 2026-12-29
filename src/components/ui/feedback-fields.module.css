@@ -1,0 +1,39 @@
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.kinds button {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 99px;
+  background: #26262e;
+  font-weight: 600;
+  font-size: 15px;
+}
+.kinds [aria-pressed="true"] {
+  background: #f5f5f7;
+  color: #0b0b0e;
+}
+.fields {
+  list-style: none;
+  padding: 0;
+  margin-top: 16px;
+  display: grid;
+  gap: 10px;
+}
+.fields li {
+  background: #17171c;
+  border-radius: 14px;
+  padding: 13px 16px;
+  color: #c9c9d2;
+  font-size: 16px;
+  animation: field 0.5s var(--out) backwards;
+  animation-delay: calc(var(--i) * 60ms);
+}
+@keyframes field {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
